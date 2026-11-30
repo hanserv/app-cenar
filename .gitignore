@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local SQLite database
+database/*.sqlite*
+
+# Uploaded images 
+public/assets/images/vehicles/*
+public/assets/images/parts/*
+public/assets/images/evidences/*
+!public/assets/images/vehicles/.gitkeep
+!public/assets/images/parts/.gitkeep
+!public/assets/images/evidences/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+AGENTS.md
+docs/
