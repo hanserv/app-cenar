@@ -1,9 +1,93 @@
-import {port, environment} from './config/environment.js';
+import express from 'express';
+import {engine} from 'express-handlebars';
+import session from 'express-session';
+import MongoStore from 'connect-mongo';
+import flash from 'connect-flash';
+import path from 'path';
+import {
+	port,
+	environment,
+	mongoUri,
+	sessionSecret,
+	uploadsDir,
+} from './config/environment.js';
 import appContext from './context/AppContext.js';
+import {projectRoot} from './utils/paths.js';
+import {localsMiddleware} from './middlewares/locals-middleware.js';
+import indexRoutes from './routes/index-router.js';
+
+const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
+
+const app = express();
+
+app.set('trust proxy', 1);
+
+app.engine(
+	'hbs',
+	engine({
+		extname: 'hbs',
+		defaultLayout: 'layout',
+		layoutsDir: 'views/layouts',
+		partialsDir: 'views/partials',
+		helpers: {
+			eq: (a, b) => a === b,
+			isActive: (currentPath, prefix) => currentPath.startsWith(prefix),
+			formatMoney: (value) =>
+				`$${Number(value ?? 0).toLocaleString('en-US', {
+					minimumFractionDigits: 2,
+					maximumFractionDigits: 2,
+				})}`,
+			formatDateTime: (value) =>
+				value ? new Date(value).toLocaleString('en-US') : '',
+		},
+	}),
+);
+
+app.set('view engine', 'hbs');
+app.set('views', 'views');
+
+app.use('/assets', express.static(path.join(projectRoot, 'public', 'assets')));
+app.use('/uploads', express.static(uploadsDir));
+app.use(express.urlencoded({extended: true}));
+
+app.use(
+	session({
+		secret: sessionSecret,
+		resave: false,
+		saveUninitialized: false,
+		store: MongoStore.create({
+			mongoUrl: mongoUri,
+			collectionName: 'sessions',
+			ttl: SESSION_DURATION_MS / 1000,
+		}),
+		cookie: {
+			httpOnly: true,
+			sameSite: 'lax',
+			secure: 'auto',
+			maxAge: SESSION_DURATION_MS,
+		},
+	}),
+);
+app.use(flash());
+app.use(localsMiddleware);
+
+app.use(indexRoutes);
+
+app.use((req, res) => {
+	res.status(404).render('shared/404', {pageTitle: 'Page not found'});
+});
+
+app.use((error, req, res, next) => {
+	console.error(error);
+	res.status(500).render('shared/500', {pageTitle: 'Server error'});
+});
 
 try {
 	await appContext.connect();
-	console.log(`Environment: ${environment}, port: ${port}`);
+
+	app.listen(port, () => {
+		console.log(`Server running on http://localhost:${port} (${environment})`);
+	});
 } catch (error) {
 	console.error('Unable to connect to the database:', error.message);
 	process.exit(1);

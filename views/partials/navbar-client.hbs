@@ -1,0 +1,17 @@
+{{#> navbar-shell}}
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/client/home")}}active{{/if}}' href='/client/home'>Home</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/client/orders")}}active{{/if}}' href='/client/orders/index'>My orders</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/client/addresses")}}active{{/if}}' href='/client/addresses/index'>My addresses</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/client/favorites")}}active{{/if}}' href='/client/favorites/index'>My favorites</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/client/profile")}}active{{/if}}' href='/client/profile'>My profile</a>
+	</li>
+{{/navbar-shell}}

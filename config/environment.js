@@ -1,4 +1,6 @@
+import path from 'path';
 import dotenv from 'dotenv';
+import {projectRoot} from '../utils/paths.js';
 
 const VALID_ENVIRONMENTS = ['development', 'qa'];
 
@@ -27,3 +29,11 @@ const requireVariable = (name) => {
 export const port = Number(process.env.PORT) || 8080;
 
 export const mongoUri = requireVariable('MONGODB_URI');
+
+export const sessionSecret = requireVariable('SESSION_SECRET');
+
+const uploadsPath = process.env.UPLOADS_DIR || 'public/uploads';
+
+export const uploadsDir = path.isAbsolute(uploadsPath)
+	? uploadsPath
+	: path.join(projectRoot, uploadsPath);

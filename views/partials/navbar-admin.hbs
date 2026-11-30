@@ -1,0 +1,23 @@
+{{#> navbar-shell}}
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/home")}}active{{/if}}' href='/admin/home'>Home</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/clients")}}active{{/if}}' href='/admin/clients'>Clients</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/deliveries")}}active{{/if}}' href='/admin/deliveries'>Deliveries</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/commerces")}}active{{/if}}' href='/admin/commerces'>Commerces</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/commerce-types")}}active{{/if}}' href='/admin/commerce-types/index'>Commerce types</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/administrators")}}active{{/if}}' href='/admin/administrators/index'>Administrators</a>
+	</li>
+	<li class='nav-item'>
+		<a class='nav-link {{#if (isActive currentPath "/admin/configuration")}}active{{/if}}' href='/admin/configuration/index'>Configuration</a>
+	</li>
+{{/navbar-shell}}
