@@ -37,3 +37,12 @@ const uploadsPath = process.env.UPLOADS_DIR || 'public/uploads';
 export const uploadsDir = path.isAbsolute(uploadsPath)
 	? uploadsPath
 	: path.join(projectRoot, uploadsPath);
+
+export const defaultAdmin = {
+	email: requireVariable('DEFAULT_ADMIN_EMAIL').toLowerCase(),
+	userName: requireVariable('DEFAULT_ADMIN_USERNAME').toLowerCase(),
+	password: requireVariable('DEFAULT_ADMIN_PASSWORD'),
+};
+
+export const seedDemoData =
+	environment === 'development' && process.env.SEED_DEMO_DATA === 'true';

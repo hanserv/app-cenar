@@ -15,6 +15,9 @@ import appContext from './context/AppContext.js';
 import {projectRoot} from './utils/paths.js';
 import {localsMiddleware} from './middlewares/locals-middleware.js';
 import indexRoutes from './routes/index-router.js';
+import authRoutes from './routes/auth/auth-router.js';
+import roleHomeRoutes from './routes/role-home-router.js';
+import {runSeeds} from './seeds/run-seeds.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -72,6 +75,8 @@ app.use(flash());
 app.use(localsMiddleware);
 
 app.use(indexRoutes);
+app.use('/auth', authRoutes);
+app.use(roleHomeRoutes);
 
 app.use((req, res) => {
 	res.status(404).render('shared/404', {pageTitle: 'Page not found'});
@@ -84,6 +89,8 @@ app.use((error, req, res, next) => {
 
 try {
 	await appContext.connect();
+
+	await runSeeds();
 
 	app.listen(port, () => {
 		console.log(`Server running on http://localhost:${port} (${environment})`);
