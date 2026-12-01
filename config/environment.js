@@ -2,13 +2,13 @@ import path from 'path';
 import dotenv from 'dotenv';
 import {projectRoot} from '../utils/paths.js';
 
-const VALID_ENVIRONMENTS = ['development', 'qa'];
+const VALID_ENVIRONMENTS = ['development', 'qa', 'production'];
 
 export const environment = process.env.NODE_ENV;
 
 if (!VALID_ENVIRONMENTS.includes(environment)) {
 	throw new Error(
-		`NODE_ENV must be one of: ${VALID_ENVIRONMENTS.join(', ')}. Use "npm run dev" or "npm run qa".`,
+		`NODE_ENV must be one of: ${VALID_ENVIRONMENTS.join(', ')}. Use "npm run dev", "npm run qa" or "npm start".`,
 	);
 }
 
