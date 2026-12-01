@@ -12,7 +12,7 @@ export const seedDefaultClient = async () => {
 
 	await appContext.Users.create({
 		role: ROLES.CLIENT,
-		firstName: 'Demo',
+		firstName: 'Default',
 		lastName: 'Client',
 		phone: '8498290000',
 		email: CLIENT_EMAIL,

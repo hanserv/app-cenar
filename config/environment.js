@@ -44,8 +44,10 @@ export const defaultAdmin = {
 	password: requireVariable('DEFAULT_ADMIN_PASSWORD'),
 };
 
-export const seedDemoData =
-	environment === 'development' && process.env.SEED_DEMO_DATA === 'true';
+// export const seedDemoData =
+// 	environment === 'development' && process.env.SEED_DEMO_DATA === 'true';
+
+export const seedDemoData = process.env.SEED_DEMO_DATA === 'true';
 
 export const appUrl = requireVariable('APP_URL').replace(/\/$/, '');
 

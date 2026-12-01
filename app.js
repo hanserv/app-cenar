@@ -19,6 +19,7 @@ import authRoutes from './routes/auth/auth-router.js';
 import roleHomeRoutes from './routes/role-home-router.js';
 import {runSeeds} from './seeds/run-seeds.js';
 import {ensureUploadFolders} from './services/FileService.js';
+import mongoose from './config/connection.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -93,9 +94,18 @@ try {
 	await ensureUploadFolders();
 	await runSeeds();
 
-	app.listen(port, () => {
+	const server = app.listen(port, () => {
 		console.log(`Server running on http://localhost:${port} (${environment})`);
 	});
+
+	const shutdown = async () => {
+		server.close();
+		await mongoose.connection.close();
+		process.exit(0);
+	};
+
+	process.on('SIGTERM', shutdown);
+	process.on('SIGINT', shutdown);
 } catch (error) {
 	console.error('Unable to connect to the database:', error.message);
 	process.exit(1);

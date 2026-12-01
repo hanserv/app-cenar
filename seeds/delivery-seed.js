@@ -12,7 +12,7 @@ export const seedDefaultDelivery = async () => {
 
 	await appContext.Users.create({
 		role: ROLES.DELIVERY,
-		firstName: 'Demo',
+		firstName: 'Default',
 		lastName: 'Delivery',
 		phone: '8298490000',
 		email: DELIVERY_EMAIL,
