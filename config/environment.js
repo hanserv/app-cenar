@@ -46,3 +46,13 @@ export const defaultAdmin = {
 
 export const seedDemoData =
 	environment === 'development' && process.env.SEED_DEMO_DATA === 'true';
+
+export const appUrl = requireVariable('APP_URL').replace(/\/$/, '');
+
+export const mailConfig = {
+	host: process.env.MAIL_HOST,
+	port: Number(process.env.MAIL_PORT) || 587,
+	user: process.env.MAIL_USER,
+	password: process.env.MAIL_PASSWORD,
+	from: process.env.MAIL_FROM || 'AppCenar <no-reply@appcenar.com>',
+};

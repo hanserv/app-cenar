@@ -18,6 +18,7 @@ import indexRoutes from './routes/index-router.js';
 import authRoutes from './routes/auth/auth-router.js';
 import roleHomeRoutes from './routes/role-home-router.js';
 import {runSeeds} from './seeds/run-seeds.js';
+import {ensureUploadFolders} from './services/FileService.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -89,7 +90,7 @@ app.use((error, req, res, next) => {
 
 try {
 	await appContext.connect();
-
+	await ensureUploadFolders();
 	await runSeeds();
 
 	app.listen(port, () => {

@@ -1,18 +1,25 @@
 import {validationResult} from 'express-validator';
+import {discardUploadedFiles} from '../services/FileService.js';
 
 export const validate = (viewName, buildViewData = () => ({})) => {
 	return async (req, res, next) => {
-		const result = validationResult(req);
+		const messages = [
+			...validationResult(req)
+				.array()
+				.map((error) => error.msg),
+			...(req.uploadErrors ?? []),
+		];
 
-		if (result.isEmpty()) return next();
+		if (messages.length === 0) return next();
 
 		try {
-			const errors = [...new Set(result.array().map((error) => error.msg))];
+			await discardUploadedFiles(req);
+
 			const viewData = await buildViewData(req);
 
 			res.status(422).render(viewName, {
 				...viewData,
-				errors,
+				errors: [...new Set(messages)],
 				formData: req.body,
 			});
 		} catch (error) {
