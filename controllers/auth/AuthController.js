@@ -1,4 +1,8 @@
-import {authenticate, AUTH_RESULT} from '../../services/AuthService.js';
+import {
+	authenticate,
+	activateAccount,
+	AUTH_RESULT,
+} from '../../services/AuthService.js';
 import {ROLE_HOME_PATHS} from '../../constants/roles.js';
 import {AUTH_MESSAGES} from '../../constants/messages.js';
 import {
@@ -44,6 +48,22 @@ export const postLogin = async (req, res, next) => {
 export const postLogout = async (req, res, next) => {
 	try {
 		await destroySession(req);
+		res.redirect('/auth/login');
+	} catch (error) {
+		next(error);
+	}
+};
+
+export const getActivate = async (req, res, next) => {
+	try {
+		const user = await activateAccount(req.params.token);
+
+		if (!user) {
+			req.flash('error', AUTH_MESSAGES.ACTIVATION_INVALID);
+			return res.redirect('/auth/login');
+		}
+
+		req.flash('success', AUTH_MESSAGES.ACTIVATED);
 		res.redirect('/auth/login');
 	} catch (error) {
 		next(error);

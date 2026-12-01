@@ -7,6 +7,8 @@ export const ROLES = Object.freeze({
 
 export const ROLE_VALUES = Object.values(ROLES);
 
+export const REGISTRATION_ROLES = Object.freeze([ROLES.CLIENT, ROLES.DELIVERY]);
+
 export const ROLE_HOME_PATHS = Object.freeze({
 	[ROLES.ADMIN]: '/admin/home',
 	[ROLES.CLIENT]: '/client/home',
