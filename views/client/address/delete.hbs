@@ -1,0 +1,34 @@
+<div class='d-flex justify-content-center'>
+	<div class='card shadow-sm border-0 col-12 col-md-8 col-lg-6'>
+		<div class='card-header bg-dark text-white'>
+			<h2 class='fs-5 m-0'>
+				<i class='bi bi-trash3'></i>
+				Delete address
+			</h2>
+		</div>
+
+		<div class='card-body text-center py-5'>
+			<form method='post' action='/client/addresses/delete'>
+				<input type='hidden' name='id' value='{{address._id}}' />
+
+				<p class='fs-5 mt-3 mb-1'>Are you sure you want to delete this address?</p>
+				<p class='mb-4'>
+					<strong>{{address.name}}</strong><br />
+					<span class='text-secondary'>{{address.description}}</span>
+				</p>
+
+				<div class='d-flex justify-content-center gap-2'>
+					<a href='/client/addresses/index' class='btn btn-outline-dark px-4'>
+						<i class='bi bi-x-lg'></i>
+						Cancel
+					</a>
+
+					<button type='submit' class='btn btn-danger px-4'>
+						<i class='bi bi-trash3'></i>
+						Accept
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

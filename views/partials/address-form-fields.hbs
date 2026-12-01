@@ -1,0 +1,21 @@
+<div class='mb-2'>
+	<label for='name' class='form-label fw-semibold'>Address name:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='name'
+		name='name'
+		value='{{address.name}}'
+		placeholder='Home, Office...'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='description' class='form-label fw-semibold'>Description:</label>
+	<textarea
+		class='form-control'
+		id='description'
+		name='description'
+		rows='3'
+	>{{address.description}}</textarea>
+</div>

@@ -20,6 +20,7 @@ import roleHomeRoutes from './routes/role-home-router.js';
 import {runSeeds} from './seeds/run-seeds.js';
 import {ensureUploadFolders} from './services/FileService.js';
 import mongoose from './config/connection.js';
+import addressRoutes from './routes/client/address-router.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -79,6 +80,7 @@ app.use(localsMiddleware);
 app.use(indexRoutes);
 app.use('/auth', authRoutes);
 app.use(roleHomeRoutes);
+app.use('/client/addresses', addressRoutes);
 
 app.use((req, res) => {
 	res.status(404).render('shared/404', {pageTitle: 'Page not found'});
