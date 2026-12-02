@@ -10,12 +10,7 @@ node_modules/
 database/*.sqlite*
 
 # Uploaded images 
-public/assets/images/vehicles/*
-public/assets/images/parts/*
-public/assets/images/evidences/*
-!public/assets/images/vehicles/.gitkeep
-!public/assets/images/parts/.gitkeep
-!public/assets/images/evidences/.gitkeep
+public/uploads
 
 # OS files
 .DS_Store

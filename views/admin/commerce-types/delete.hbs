@@ -1,0 +1,39 @@
+<div class='d-flex justify-content-center'>
+	<div class='card shadow-sm border-0 col-12 col-md-8 col-lg-6'>
+		<div class='card-header bg-dark text-white'>
+			<h2 class='fs-5 m-0'>
+				<i class='bi bi-trash3'></i>
+				Delete commerce type
+			</h2>
+		</div>
+
+		<div class='card-body text-center py-5'>
+			<form method='post' action='/admin/commerce-types/delete'>
+				<input type='hidden' name='id' value='{{commerceType._id}}' />
+
+				<p class='fs-5 mt-3 mb-1'>Are you sure you want to delete this commerce
+					type and all the commerces associated with it?</p>
+				<p class='mb-4'>
+					<strong>{{commerceType.name}}</strong><br />
+					<span class='text-secondary'>Commerces to delete:
+						{{commerceType.commerceCount}}</span>
+				</p>
+
+				<div class='d-flex justify-content-center gap-2'>
+					<a
+						href='/admin/commerce-types/index'
+						class='btn btn-outline-dark px-4'
+					>
+						<i class='bi bi-x-lg'></i>
+						Cancel
+					</a>
+
+					<button type='submit' class='btn btn-danger px-4'>
+						<i class='bi bi-trash3'></i>
+						Accept
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

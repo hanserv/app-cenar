@@ -27,6 +27,7 @@ import adminDeliveryRoutes from './routes/admin/delivery-list-router.js';
 import adminCommerceRoutes from './routes/admin/commerce-list-router.js';
 import adminConfigurationRoutes from './routes/admin/configuration-router.js';
 import adminAdministratorRoutes from './routes/admin/administrator-router.js';
+import adminCommerceTypeRoutes from './routes/admin/commerce-type-router.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -92,6 +93,7 @@ app.use('/admin/deliveries', adminDeliveryRoutes);
 app.use('/admin/commerces', adminCommerceRoutes);
 app.use('/admin/configuration', adminConfigurationRoutes);
 app.use('/admin/administrators', adminAdministratorRoutes);
+app.use('/admin/commerce-types', adminCommerceTypeRoutes);
 app.use('/admin', adminHomeRoutes);
 
 app.use((req, res) => {
