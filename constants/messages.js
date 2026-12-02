@@ -24,3 +24,20 @@ export const ADDRESS_MESSAGES = Object.freeze({
 	DELETED: 'The address was deleted successfully.',
 	NOT_FOUND: 'The address was not found.',
 });
+
+export const ADMIN_MESSAGES = Object.freeze({
+	USER_ACTIVATED: 'The user was activated successfully.',
+	USER_INACTIVATED: 'The user was inactivated successfully.',
+	USER_NOT_FOUND: 'The user was not found.',
+	ADMINISTRATOR_CREATED: 'The administrator was created successfully.',
+	ADMINISTRATOR_UPDATED: 'The administrator was updated successfully.',
+	ADMINISTRATOR_PROTECTED:
+		'You cannot edit or inactivate your own user or the default administrator.',
+	ADMINISTRATOR_NOT_FOUND: 'The administrator was not found.',
+	CONFIGURATION_UPDATED: 'The configuration was updated successfully.',
+	COMMERCE_TYPE_CREATED: 'The commerce type was created successfully.',
+	COMMERCE_TYPE_UPDATED: 'The commerce type was updated successfully.',
+	COMMERCE_TYPE_DELETED:
+		'The commerce type and its commerces were deleted successfully.',
+	COMMERCE_TYPE_NOT_FOUND: 'The commerce type was not found.',
+});

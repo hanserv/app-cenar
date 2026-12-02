@@ -21,6 +21,4 @@ router.get(
 	getRoleHome,
 );
 
-router.get('/admin/home', requireAuth, requireRole(ROLES.ADMIN), getRoleHome);
-
 export default router;
