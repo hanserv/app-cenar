@@ -24,6 +24,13 @@
 			{{{body}}}
 		</main>
 
+		{{#if usesStatusModal}}
+			{{> status-modal}}
+		{{/if}}
+
 		<script src='/assets/js/lib/bootstrap/bootstrap.min.js'></script>
+		{{#if usesStatusModal}}
+			<script src='/assets/js/site/status-modal.js'></script>
+		{{/if}}
 	</body>
 </html>

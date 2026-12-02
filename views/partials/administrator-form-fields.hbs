@@ -1,0 +1,82 @@
+<div class='mb-2'>
+	<label for='firstName' class='form-label fw-semibold'>First name:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='firstName'
+		name='firstName'
+		value='{{administrator.firstName}}'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='lastName' class='form-label fw-semibold'>Last name:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='lastName'
+		name='lastName'
+		value='{{administrator.lastName}}'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='idCard' class='form-label fw-semibold'>Id card:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='idCard'
+		name='idCard'
+		placeholder='001-1234567-8'
+		value='{{administrator.idCard}}'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='email' class='form-label fw-semibold'>Email:</label>
+	<input
+		type='email'
+		class='form-control'
+		id='email'
+		name='email'
+		value='{{administrator.email}}'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='userName' class='form-label fw-semibold'>Username:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='userName'
+		name='userName'
+		value='{{administrator.userName}}'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='password' class='form-label fw-semibold'>Password:</label>
+	<input
+		type='password'
+		class='form-control'
+		id='password'
+		name='password'
+		autocomplete='new-password'
+	/>
+	{{#if isEdit}}
+		<p class='form-text mb-0'>Leave empty to keep the current password.</p>
+	{{/if}}
+</div>
+
+<div class='mb-2'>
+	<label for='confirmPassword' class='form-label fw-semibold'>
+		Confirm password:
+	</label>
+	<input
+		type='password'
+		class='form-control'
+		id='confirmPassword'
+		name='confirmPassword'
+		autocomplete='new-password'
+	/>
+</div>
