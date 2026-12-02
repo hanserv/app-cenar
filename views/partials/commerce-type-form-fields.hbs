@@ -1,0 +1,50 @@
+<div class='mb-2'>
+	<label for='name' class='form-label fw-semibold'>Name:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='name'
+		name='name'
+		value='{{commerceType.name}}'
+		placeholder='Restaurant, Pharmacy...'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='description' class='form-label fw-semibold'>Description:</label>
+	<textarea
+		class='form-control'
+		id='description'
+		name='description'
+		rows='3'
+	>{{commerceType.description}}</textarea>
+</div>
+
+<div class='mb-2'>
+	<label for='image' class='form-label fw-semibold'>Icon:</label>
+	<input
+		type='file'
+		class='form-control'
+		id='image'
+		name='image'
+		accept='.jpg,.jpeg,.png,.webp'
+	/>
+	<div class='form-text'>JPG, JPEG, PNG or WEBP, up to 5 MB.</div>
+
+	{{#if isEdit}}
+		{{#if commerceType.iconFileName}}
+			<div class='mt-2'>
+				<img
+					src='/uploads/icons/{{commerceType.iconFileName}}'
+					alt='{{commerceType.name}}'
+					class='rounded object-fit-cover'
+					width='64'
+					height='64'
+				/>
+			</div>
+			<div class='form-text'>
+				Leave the field empty to keep the current icon.
+			</div>
+		{{/if}}
+	{{/if}}
+</div>
