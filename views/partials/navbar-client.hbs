@@ -1,17 +1,32 @@
-{{#> navbar-shell}}
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/client/home")}}active{{/if}}' href='/client/home'>Home</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/client/orders")}}active{{/if}}' href='/client/orders/index'>My orders</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/client/addresses")}}active{{/if}}' href='/client/addresses/index'>My addresses</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/client/favorites")}}active{{/if}}' href='/client/favorites/index'>My favorites</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/client/profile")}}active{{/if}}' href='/client/profile'>My profile</a>
-	</li>
-{{/navbar-shell}}
+{{#> menu-shell}}
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/client/home")}}active{{/if}}'
+		href='/client/home'
+	>
+		<i class='bi bi-house-door'></i> Home
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/client/orders")}}active{{/if}}'
+		href='/client/orders/index'
+	>
+		<i class='bi bi-bag'></i> My orders
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/client/addresses")}}active{{/if}}'
+		href='/client/addresses/index'
+	>
+		<i class='bi bi-geo-alt'></i> My addresses
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/client/favorites")}}active{{/if}}'
+		href='/client/favorites/index'
+	>
+		<i class='bi bi-heart'></i> My favorites
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/client/profile")}}active{{/if}}'
+		href='/client/profile'
+	>
+		<i class='bi bi-person-circle'></i> My profile
+	</a>
+{{/menu-shell}}
