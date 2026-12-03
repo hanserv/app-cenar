@@ -1,0 +1,35 @@
+<div class='d-flex justify-content-center'>
+	<div class='card shadow-sm border-0 col-12 col-lg-8'>
+		<div class='card-header bg-dark text-white'>
+			<h2 class='fs-4 m-0 text-center'>Edit category</h2>
+		</div>
+
+		<div class='card-body bg-white p-3'>
+			{{#if errors}}
+				<div class='text-danger mb-2'>
+					<ul class='mb-0'>
+						{{#each errors}}
+							<li>{{this}}</li>
+						{{/each}}
+					</ul>
+				</div>
+			{{/if}}
+
+			<form method='post' action='/commerce/categories/edit'>
+				<input type='hidden' name='id' value='{{category._id}}' />
+
+				{{> category-form-fields}}
+
+				<div class='mt-3 d-flex justify-content-end gap-2'>
+					<a href='/commerce/categories/index' class='btn btn-outline-dark'>
+						<i class='bi bi-arrow-left'></i> Go back
+					</a>
+
+					<button type='submit' class='btn btn-dark'>
+						<i class='bi bi-save'></i> Save category
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

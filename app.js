@@ -28,6 +28,9 @@ import adminCommerceRoutes from './routes/admin/commerce-list-router.js';
 import adminConfigurationRoutes from './routes/admin/configuration-router.js';
 import adminAdministratorRoutes from './routes/admin/administrator-router.js';
 import adminCommerceTypeRoutes from './routes/admin/commerce-type-router.js';
+import commerceProfileRoutes from './routes/commerce/profile-router.js';
+import commerceCategoryRoutes from './routes/commerce/category-router.js';
+import commerceProductRoutes from './routes/commerce/product-router.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -94,6 +97,9 @@ app.use('/admin/commerces', adminCommerceRoutes);
 app.use('/admin/configuration', adminConfigurationRoutes);
 app.use('/admin/administrators', adminAdministratorRoutes);
 app.use('/admin/commerce-types', adminCommerceTypeRoutes);
+app.use('/commerce/profile', commerceProfileRoutes);
+app.use('/commerce/categories', commerceCategoryRoutes);
+app.use('/commerce/products', commerceProductRoutes);
 app.use('/admin', adminHomeRoutes);
 
 app.use((req, res) => {

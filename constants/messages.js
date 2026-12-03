@@ -25,6 +25,21 @@ export const ADDRESS_MESSAGES = Object.freeze({
 	NOT_FOUND: 'The address was not found.',
 });
 
+export const COMMERCE_MESSAGES = Object.freeze({
+	PROFILE_UPDATED: 'The commerce profile was updated successfully.',
+	CATEGORY_CREATED: 'The category was created successfully.',
+	CATEGORY_UPDATED: 'The category was updated successfully.',
+	CATEGORY_DELETED: 'The category was deleted successfully.',
+	CATEGORY_NOT_FOUND: 'The category was not found.',
+	CATEGORY_HAS_PRODUCTS: (productCount) =>
+		`The category cannot be deleted because it has ${productCount} products. Move or delete them first.`,
+	PRODUCT_CREATED: 'The product was created successfully.',
+	PRODUCT_UPDATED: 'The product was updated successfully.',
+	PRODUCT_DELETED: 'The product was deleted successfully.',
+	PRODUCT_NOT_FOUND: 'The product was not found.',
+	NO_CATEGORIES: 'You must create a category before creating products.',
+});
+
 export const ADMIN_MESSAGES = Object.freeze({
 	USER_ACTIVATED: 'The user was activated successfully.',
 	USER_INACTIVATED: 'The user was inactivated successfully.',
