@@ -1,0 +1,41 @@
+<aside
+	class='col-md-4 col-lg-3 mt-0 mt-md-4 offcanvas-md offcanvas-end'
+	tabindex='-1'
+	id='sideMenu'
+	aria-labelledby='sideMenuLabel'
+>
+	<div class='offcanvas-header border-bottom'>
+		<h6
+			class='offcanvas-title text-uppercase text-muted fw-bold'
+			id='sideMenuLabel'
+		>Menu</h6>
+		<button
+			type='button'
+			class='btn-close'
+			data-bs-dismiss='offcanvas'
+			data-bs-target='#sideMenu'
+			aria-label='Close'
+		></button>
+	</div>
+
+	<div class='offcanvas-body pt-3 p-lg-0'>
+		<div class='bg-white rounded shadow-sm border w-100'>
+			<div class='px-3 py-3 border-bottom d-none d-md-block'>
+				<h6 class='text-uppercase text-muted fw-bold mb-0'>Menu</h6>
+			</div>
+
+			<div class='list-group list-group-flush'>
+				{{> @partial-block}}
+
+				<form method='post' action='/auth/logout'>
+					<button
+						type='submit'
+						class='list-group-item list-group-item-action border-0 text-danger'
+					>
+						<i class='bi bi-box-arrow-right'></i> Log out
+					</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</aside>
