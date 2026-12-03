@@ -1,0 +1,47 @@
+<div class='d-flex justify-content-center'>
+	<div class='card shadow-sm border-0 col-12 col-lg-8'>
+		<div class='card-header bg-dark text-white'>
+			<h2 class='fs-5 m-0'>
+				<i class='bi bi-trash3'></i>
+				Delete product
+			</h2>
+		</div>
+
+		<div class='card-body text-center py-5'>
+			<form method='post' action='/commerce/products/delete'>
+				<input type='hidden' name='id' value='{{product._id}}' />
+
+				<p class='fs-5 mt-3 mb-1'>
+					Are you sure you want to delete this product?
+				</p>
+				<div class='mb-4'>
+					{{#if product.imageFileName}}
+						<img
+							src='/uploads/products/{{product.imageFileName}}'
+							alt='{{product.name}}'
+							class='rounded object-fit-cover mb-2'
+							width='96'
+							height='96'
+						/>
+					{{else}}
+						<i class='bi bi-image fs-1 text-secondary d-block mb-2'></i>
+					{{/if}}
+
+					<strong>{{product.name}}</strong>
+				</div>
+
+				<div class='d-flex justify-content-center gap-2'>
+					<a href='/commerce/products/index' class='btn btn-outline-dark px-4'>
+						<i class='bi bi-x-lg'></i>
+						Cancel
+					</a>
+
+					<button type='submit' class='btn btn-danger px-4'>
+						<i class='bi bi-trash3'></i>
+						Accept
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

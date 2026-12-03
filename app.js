@@ -21,6 +21,10 @@ import {runSeeds} from './seeds/run-seeds.js';
 import {ensureUploadFolders} from './services/FileService.js';
 import mongoose from './config/connection.js';
 import addressRoutes from './routes/client/address-router.js';
+import clientHomeRoutes from './routes/client/home-router.js';
+import clientCommerceRoutes from './routes/client/commerce-router.js';
+import clientFavoriteRoutes from './routes/client/favorite-router.js';
+import clientProfileRoutes from './routes/client/profile-router.js';
 import adminHomeRoutes from './routes/admin/admin-home-router.js';
 import adminClientRoutes from './routes/admin/client-list-router.js';
 import adminDeliveryRoutes from './routes/admin/delivery-list-router.js';
@@ -28,6 +32,9 @@ import adminCommerceRoutes from './routes/admin/commerce-list-router.js';
 import adminConfigurationRoutes from './routes/admin/configuration-router.js';
 import adminAdministratorRoutes from './routes/admin/administrator-router.js';
 import adminCommerceTypeRoutes from './routes/admin/commerce-type-router.js';
+import commerceProfileRoutes from './routes/commerce/profile-router.js';
+import commerceCategoryRoutes from './routes/commerce/category-router.js';
+import commerceProductRoutes from './routes/commerce/product-router.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -87,6 +94,10 @@ app.use(localsMiddleware);
 app.use(indexRoutes);
 app.use('/auth', authRoutes);
 app.use(roleHomeRoutes);
+app.use('/client', clientHomeRoutes);
+app.use('/client/commerces', clientCommerceRoutes);
+app.use('/client/favorites', clientFavoriteRoutes);
+app.use('/client/profile', clientProfileRoutes);
 app.use('/client/addresses', addressRoutes);
 app.use('/admin/clients', adminClientRoutes);
 app.use('/admin/deliveries', adminDeliveryRoutes);
@@ -94,6 +105,9 @@ app.use('/admin/commerces', adminCommerceRoutes);
 app.use('/admin/configuration', adminConfigurationRoutes);
 app.use('/admin/administrators', adminAdministratorRoutes);
 app.use('/admin/commerce-types', adminCommerceTypeRoutes);
+app.use('/commerce/profile', commerceProfileRoutes);
+app.use('/commerce/categories', commerceCategoryRoutes);
+app.use('/commerce/products', commerceProductRoutes);
 app.use('/admin', adminHomeRoutes);
 
 app.use((req, res) => {

@@ -8,10 +8,10 @@ const NAME_MAX_LENGTH = 50;
 const COMMERCE_NAME_MAX_LENGTH = 100;
 const PHONE_PATTERN = /^[\d\s+\-()]{7,20}$/;
 const USER_NAME_PATTERN = /^[A-Za-z\d._]{3,30}$/;
-const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+export const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 const PASSWORD_MIN_LENGTH = 8;
 
-const phoneRules = () =>
+export const phoneRules = () =>
 	body('phone')
 		.trim()
 		.notEmpty()

@@ -1,0 +1,21 @@
+<div class='mb-2'>
+	<label for='name' class='form-label fw-semibold'>Name:</label>
+	<input
+		type='text'
+		class='form-control'
+		id='name'
+		name='name'
+		value='{{category.name}}'
+		placeholder='Burgers, Drinks...'
+	/>
+</div>
+
+<div class='mb-2'>
+	<label for='description' class='form-label fw-semibold'>Description:</label>
+	<textarea
+		class='form-control'
+		id='description'
+		name='description'
+		rows='3'
+	>{{category.description}}</textarea>
+</div>

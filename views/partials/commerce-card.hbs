@@ -1,0 +1,59 @@
+<div class='card shadow-sm'>
+	<div class='card-body d-flex align-items-start gap-3 p-2'>
+		<a href='/client/commerces/{{this._id}}/catalog' class='flex-shrink-0'>
+			{{#if this.logoFileName}}
+				<img
+					src='/uploads/logos/{{this.logoFileName}}'
+					alt='{{this.name}}'
+					class='rounded border object-fit-cover d-block'
+					width='64'
+					height='64'
+				/>
+			{{else}}
+				<div
+					class='rounded border d-flex align-items-center justify-content-center bg-light text-secondary'
+					style='width: 64px; height: 64px;'
+				>
+					<i class='bi bi-shop fs-3'></i>
+				</div>
+			{{/if}}
+		</a>
+
+		<div class='d-flex align-items-center gap-2 pt-1'>
+			<a
+				href='/client/commerces/{{this._id}}/catalog'
+				class='text-decoration-none text-dark fw-bold'
+			>
+				{{this.name}}
+			</a>
+
+			{{#if this.isFavorite}}
+				<form method='post' action='/client/favorites/remove' class='m-0'>
+					<input type='hidden' name='commerceId' value='{{this._id}}' />
+					<input type='hidden' name='returnTo' value='{{@root.returnTo}}' />
+
+					<button
+						type='submit'
+						class='btn btn-link text-dark p-0 border-0 lh-1'
+						aria-label='Remove {{this.name}} from favorites'
+					>
+						<i class='bi bi-heart-fill'></i>
+					</button>
+				</form>
+			{{else}}
+				<form method='post' action='/client/favorites/add' class='m-0'>
+					<input type='hidden' name='commerceId' value='{{this._id}}' />
+					<input type='hidden' name='returnTo' value='{{@root.returnTo}}' />
+
+					<button
+						type='submit'
+						class='btn btn-link text-dark p-0 border-0 lh-1'
+						aria-label='Add {{this.name}} to favorites'
+					>
+						<i class='bi bi-heart'></i>
+					</button>
+				</form>
+			{{/if}}
+		</div>
+	</div>
+</div>

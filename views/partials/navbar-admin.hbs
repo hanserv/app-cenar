@@ -1,23 +1,44 @@
-{{#> navbar-shell}}
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/home")}}active{{/if}}' href='/admin/home'>Home</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/clients")}}active{{/if}}' href='/admin/clients'>Clients</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/deliveries")}}active{{/if}}' href='/admin/deliveries'>Deliveries</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/commerces")}}active{{/if}}' href='/admin/commerces'>Commerces</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/commerce-types")}}active{{/if}}' href='/admin/commerce-types/index'>Commerce types</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/administrators")}}active{{/if}}' href='/admin/administrators/index'>Administrators</a>
-	</li>
-	<li class='nav-item'>
-		<a class='nav-link {{#if (isActive currentPath "/admin/configuration")}}active{{/if}}' href='/admin/configuration/index'>Configuration</a>
-	</li>
-{{/navbar-shell}}
+{{#> menu-shell}}
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/home")}}active{{/if}}'
+		href='/admin/home'
+	>
+		<i class='bi bi-house-door'></i> Home
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/clients")}}active{{/if}}'
+		href='/admin/clients'
+	>
+		<i class='bi bi-people'></i> Clients
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/deliveries")}}active{{/if}}'
+		href='/admin/deliveries'
+	>
+		<i class='bi bi-bicycle'></i> Deliveries
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/commerces")}}active{{/if}}'
+		href='/admin/commerces'
+	>
+		<i class='bi bi-shop'></i> Commerces
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/commerce-types")}}active{{/if}}'
+		href='/admin/commerce-types/index'
+	>
+		<i class='bi bi-tags'></i> Commerce types
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/administrators")}}active{{/if}}'
+		href='/admin/administrators/index'
+	>
+		<i class='bi bi-person-gear'></i> Administrators
+	</a>
+	<a
+		class='list-group-item list-group-item-action border-0 {{#if (isActive currentPath "/admin/configuration")}}active{{/if}}'
+		href='/admin/configuration/index'
+	>
+		<i class='bi bi-gear'></i> Configuration
+	</a>
+{{/menu-shell}}
