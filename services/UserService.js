@@ -1,7 +1,9 @@
 import appContext from '../context/AppContext.js';
 import {ROLES} from '../constants/roles.js';
 import {ORDER_STATUS} from '../constants/order-status.js';
+import {UPLOAD_FOLDERS} from '../constants/upload.js';
 import {isValidId} from '../utils/id-helper.js';
+import {deleteFile} from './FileService.js';
 
 const normalize = (value) =>
 	typeof value === 'string' ? value.trim().toLowerCase() : '';
@@ -93,6 +95,53 @@ export const findCommercesWithOrderCounts = async () => {
 		user: usersById.get(String(commerce.userId)) ?? null,
 		orderCount: counts.get(String(commerce._id)) ?? 0,
 	}));
+};
+
+const PERSONAL_PROFILE_FIELDS =
+	'firstName lastName phone email userName photoFileName';
+
+export const updatePersonalProfile = async (
+	userId,
+	{firstName, lastName, phone},
+	newPhotoFileName,
+) => {
+	if (!isValidId(String(userId))) return null;
+
+	const currentUser = await appContext.Users.findById(userId)
+		.select('photoFileName')
+		.lean();
+
+	if (!currentUser) return null;
+
+	const update = {
+		firstName: firstName.trim(),
+		lastName: lastName.trim(),
+		phone: phone.trim(),
+	};
+
+	if (newPhotoFileName) {
+		update.photoFileName = newPhotoFileName;
+	}
+
+	const user = await appContext.Users.findByIdAndUpdate(
+		userId,
+		{$set: update},
+		{returnDocument: 'after'},
+	)
+		.select(PERSONAL_PROFILE_FIELDS)
+		.lean();
+
+	if (!user) return null;
+
+	if (
+		newPhotoFileName &&
+		currentUser.photoFileName &&
+		currentUser.photoFileName !== newPhotoFileName
+	) {
+		await deleteFile(UPLOAD_FOLDERS.PROFILES, currentUser.photoFileName);
+	}
+
+	return user;
 };
 
 export const toggleUserStatus = async (userId, expectedRole, actingUser) => {

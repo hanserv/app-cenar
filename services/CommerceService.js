@@ -14,6 +14,48 @@ export const findCommerceTypeName = async (commerceTypeId) => {
 	return commerceType?.name ?? '';
 };
 
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const findActiveCommerceUserIds = async () => {
+	const users = await appContext.Users.find({
+		role: ROLES.COMMERCE,
+		isActive: true,
+	})
+		.select('_id')
+		.lean();
+
+	return users.map((user) => user._id);
+};
+
+export const findActiveCommercesByType = async (
+	commerceTypeId,
+	searchText = '',
+) => {
+	const activeUserIds = await findActiveCommerceUserIds();
+	const filter = {
+		commerceTypeId,
+		userId: {$in: activeUserIds},
+	};
+
+	if (searchText) {
+		filter.name = new RegExp(escapeRegExp(searchText), 'i');
+	}
+
+	return appContext.Commerces.find(filter)
+		.select('name logoFileName')
+		.sort({name: 1})
+		.lean();
+};
+
+export const countActiveCommercesByType = async (commerceTypeId) => {
+	const activeUserIds = await findActiveCommerceUserIds();
+
+	return appContext.Commerces.countDocuments({
+		commerceTypeId,
+		userId: {$in: activeUserIds},
+	});
+};
+
 export const updateCommerceProfile = async (
 	userId,
 	commerceId,

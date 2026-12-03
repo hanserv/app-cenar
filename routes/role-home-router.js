@@ -5,8 +5,6 @@ import {ROLES} from '../constants/roles.js';
 
 const router = express.Router();
 
-router.get('/client/home', requireAuth, requireRole(ROLES.CLIENT), getRoleHome);
-
 router.get(
 	'/commerce/home',
 	requireAuth,

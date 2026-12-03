@@ -40,6 +40,14 @@ export const COMMERCE_MESSAGES = Object.freeze({
 	NO_CATEGORIES: 'You must create a category before creating products.',
 });
 
+export const CLIENT_MESSAGES = Object.freeze({
+	COMMERCE_TYPE_NOT_FOUND: 'The commerce type was not found.',
+	COMMERCE_NOT_FOUND: 'The commerce was not found.',
+	FAVORITE_ADDED: 'The commerce was added to your favorites.',
+	FAVORITE_REMOVED: 'The commerce was removed from your favorites.',
+	PROFILE_UPDATED: 'The profile was updated successfully.',
+});
+
 export const ADMIN_MESSAGES = Object.freeze({
 	USER_ACTIVATED: 'The user was activated successfully.',
 	USER_INACTIVATED: 'The user was inactivated successfully.',
