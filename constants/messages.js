@@ -38,6 +38,17 @@ export const COMMERCE_MESSAGES = Object.freeze({
 	PRODUCT_DELETED: 'The product was deleted successfully.',
 	PRODUCT_NOT_FOUND: 'The product was not found.',
 	NO_CATEGORIES: 'You must create a category before creating products.',
+	ORDER_NOT_FOUND: 'The order was not found.',
+	ORDER_CANNOT_BE_ASSIGNED: 'The order cannot be assigned.',
+	NO_DELIVERY_AVAILABLE:
+		'There is no delivery available right now. Try again later.',
+	DELIVERY_ASSIGNED: 'A delivery was assigned to the order.',
+});
+
+export const DELIVERY_MESSAGES = Object.freeze({
+	ORDER_NOT_FOUND: 'The order was not found.',
+	ORDER_CANNOT_BE_COMPLETED: 'The order cannot be completed.',
+	ORDER_COMPLETED: 'The order was completed.',
 });
 
 export const CLIENT_MESSAGES = Object.freeze({

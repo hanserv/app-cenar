@@ -16,7 +16,6 @@ import {projectRoot} from './utils/paths.js';
 import {localsMiddleware} from './middlewares/locals-middleware.js';
 import indexRoutes from './routes/index-router.js';
 import authRoutes from './routes/auth/auth-router.js';
-import roleHomeRoutes from './routes/role-home-router.js';
 import {runSeeds} from './seeds/run-seeds.js';
 import {ensureUploadFolders} from './services/FileService.js';
 import mongoose from './config/connection.js';
@@ -42,6 +41,11 @@ import adminCommerceTypeRoutes from './routes/admin/commerce-type-router.js';
 import commerceProfileRoutes from './routes/commerce/profile-router.js';
 import commerceCategoryRoutes from './routes/commerce/category-router.js';
 import commerceProductRoutes from './routes/commerce/product-router.js';
+import commerceHomeRoutes from './routes/commerce/home-router.js';
+import commerceOrderRoutes from './routes/commerce/order-router.js';
+import deliveryHomeRoutes from './routes/delivery/home-router.js';
+import deliveryOrderRoutes from './routes/delivery/order-router.js';
+import deliveryProfileRoutes from './routes/delivery/profile-router.js';
 
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24;
 
@@ -102,7 +106,6 @@ app.use(localsMiddleware);
 
 app.use(indexRoutes);
 app.use('/auth', authRoutes);
-app.use(roleHomeRoutes);
 app.use('/client', clientHomeRoutes);
 app.use('/client/commerces', clientCommerceRoutes);
 app.use('/client/cart', clientCartRoutes);
@@ -117,9 +120,14 @@ app.use('/admin/commerces', adminCommerceRoutes);
 app.use('/admin/configuration', adminConfigurationRoutes);
 app.use('/admin/administrators', adminAdministratorRoutes);
 app.use('/admin/commerce-types', adminCommerceTypeRoutes);
+app.use('/commerce/home', commerceHomeRoutes);
 app.use('/commerce/profile', commerceProfileRoutes);
 app.use('/commerce/categories', commerceCategoryRoutes);
 app.use('/commerce/products', commerceProductRoutes);
+app.use('/commerce/orders', commerceOrderRoutes);
+app.use('/delivery/home', deliveryHomeRoutes);
+app.use('/delivery/orders', deliveryOrderRoutes);
+app.use('/delivery/profile', deliveryProfileRoutes);
 app.use('/admin', adminHomeRoutes);
 
 app.use((req, res) => {
