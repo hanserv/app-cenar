@@ -11,3 +11,9 @@ export const ORDER_STATUS_LABELS = Object.freeze({
 	[ORDER_STATUS.IN_PROGRESS]: 'In progress',
 	[ORDER_STATUS.COMPLETED]: 'Completed',
 });
+
+export const ORDER_STATUS_BADGES = Object.freeze({
+	[ORDER_STATUS.PENDING]: 'warning',
+	[ORDER_STATUS.IN_PROGRESS]: 'primary',
+	[ORDER_STATUS.COMPLETED]: 'success',
+});

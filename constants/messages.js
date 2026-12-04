@@ -38,6 +38,17 @@ export const COMMERCE_MESSAGES = Object.freeze({
 	PRODUCT_DELETED: 'The product was deleted successfully.',
 	PRODUCT_NOT_FOUND: 'The product was not found.',
 	NO_CATEGORIES: 'You must create a category before creating products.',
+	ORDER_NOT_FOUND: 'The order was not found.',
+	ORDER_CANNOT_BE_ASSIGNED: 'The order cannot be assigned.',
+	NO_DELIVERY_AVAILABLE:
+		'There is no delivery available right now. Try again later.',
+	DELIVERY_ASSIGNED: 'A delivery was assigned to the order.',
+});
+
+export const DELIVERY_MESSAGES = Object.freeze({
+	ORDER_NOT_FOUND: 'The order was not found.',
+	ORDER_CANNOT_BE_COMPLETED: 'The order cannot be completed.',
+	ORDER_COMPLETED: 'The order was completed.',
 });
 
 export const CLIENT_MESSAGES = Object.freeze({
@@ -46,6 +57,12 @@ export const CLIENT_MESSAGES = Object.freeze({
 	FAVORITE_ADDED: 'The commerce was added to your favorites.',
 	FAVORITE_REMOVED: 'The commerce was removed from your favorites.',
 	PROFILE_UPDATED: 'The profile was updated successfully.',
+	PRODUCT_NOT_AVAILABLE: 'The product is not available.',
+	PRODUCT_ALREADY_IN_ORDER: 'The product is already in your order.',
+	ORDER_EMPTY: 'Your order is empty.',
+	SELECT_VALID_ADDRESS: 'Select a valid address to continue.',
+	ORDER_PLACED: 'Your order was placed successfully.',
+	ORDER_NOT_FOUND: 'The order was not found.',
 });
 
 export const ADMIN_MESSAGES = Object.freeze({
