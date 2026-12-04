@@ -14,18 +14,27 @@
 	<body class='bg-light d-flex flex-column min-vh-100'>
 
 		{{#unless hideNavbar}}
-			<header class='container-fluid mt-3 px-md-5'>
-				<div class='bg-dark rounded-4 shadow-sm position-relative d-flex justify-content-center align-items-center py-2'>
+			<header class='container-fluid mt-4 px-md-5'>
+				<div
+					class='bg-dark rounded-4 shadow-sm position-relative text-center pt-4 pb-2'
+				>
+					<span
+						class='position-absolute top-0 start-50 translate-middle bg-white text-dark border border-light border-4 rounded-circle d-flex align-items-center justify-content-center'
+						style='width: 52px; height: 52px;'
+					>
+						<i class='bi bi-fork-knife fs-5'></i>
+					</span>
+
 					<a
 						href='{{#if homePath}}{{homePath}}{{else}}/{{/if}}'
 						class='text-decoration-none text-white fs-5 fw-bold fst-italic'
 					>
-						<i class='bi bi-bag-heart-fill'></i> AppCenar
+						AppCenar
 					</a>
 
 					{{#if hasMenu}}
 						<button
-							class='btn btn-outline-light btn-sm d-md-none position-absolute end-0 me-2'
+							class='btn btn-outline-light btn-sm d-md-none position-absolute top-50 translate-middle-y end-0 me-2'
 							type='button'
 							data-bs-toggle='offcanvas'
 							data-bs-target='#sideMenu'
