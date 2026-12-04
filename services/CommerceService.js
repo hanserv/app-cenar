@@ -1,10 +1,31 @@
 import appContext from '../context/AppContext.js';
 import {ROLES} from '../constants/roles.js';
 import {UPLOAD_FOLDERS} from '../constants/upload.js';
+import {isValidId} from '../utils/id-helper.js';
 import {deleteFile} from './FileService.js';
 
 export const findCommerceByUserId = (userId) =>
 	appContext.Commerces.findOne({userId}).lean();
+
+export const findActiveCommerceById = async (commerceId) => {
+	const id = String(commerceId ?? '');
+
+	if (!isValidId(id)) return null;
+
+	const commerce = await appContext.Commerces.findById(id)
+		.select('userId name logoFileName commerceTypeId')
+		.lean();
+
+	if (!commerce) return null;
+
+	const isActive = await appContext.Users.exists({
+		_id: commerce.userId,
+		role: ROLES.COMMERCE,
+		isActive: true,
+	});
+
+	return isActive ? commerce : null;
+};
 
 export const findCommerceTypeName = async (commerceTypeId) => {
 	const commerceType = await appContext.CommerceTypes.findById(commerceTypeId)

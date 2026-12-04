@@ -46,6 +46,12 @@ export const CLIENT_MESSAGES = Object.freeze({
 	FAVORITE_ADDED: 'The commerce was added to your favorites.',
 	FAVORITE_REMOVED: 'The commerce was removed from your favorites.',
 	PROFILE_UPDATED: 'The profile was updated successfully.',
+	PRODUCT_NOT_AVAILABLE: 'The product is not available.',
+	PRODUCT_ALREADY_IN_ORDER: 'The product is already in your order.',
+	ORDER_EMPTY: 'Your order is empty.',
+	SELECT_VALID_ADDRESS: 'Select a valid address to continue.',
+	ORDER_PLACED: 'Your order was placed successfully.',
+	ORDER_NOT_FOUND: 'The order was not found.',
 });
 
 export const ADMIN_MESSAGES = Object.freeze({

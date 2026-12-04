@@ -35,3 +35,25 @@
 .min-w-0 {
 	min-width: 0;
 }
+
+.line-clamp-2 {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.address-option {
+	cursor: pointer;
+}
+
+.address-option:has(input:checked) {
+	border-color: var(--bs-dark);
+	box-shadow: 0 0 0 1px var(--bs-dark);
+}
+
+.address-option .form-check-input:checked {
+	background-color: var(--bs-dark);
+	border-color: var(--bs-dark);
+}

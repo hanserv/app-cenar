@@ -23,8 +23,15 @@ import mongoose from './config/connection.js';
 import addressRoutes from './routes/client/address-router.js';
 import clientHomeRoutes from './routes/client/home-router.js';
 import clientCommerceRoutes from './routes/client/commerce-router.js';
+import clientCartRoutes from './routes/client/cart-router.js';
+import clientCheckoutRoutes from './routes/client/checkout-router.js';
+import clientOrderRoutes from './routes/client/order-router.js';
 import clientFavoriteRoutes from './routes/client/favorite-router.js';
 import clientProfileRoutes from './routes/client/profile-router.js';
+import {
+	ORDER_STATUS_BADGES,
+	ORDER_STATUS_LABELS,
+} from './constants/order-status.js';
 import adminHomeRoutes from './routes/admin/admin-home-router.js';
 import adminClientRoutes from './routes/admin/client-list-router.js';
 import adminDeliveryRoutes from './routes/admin/delivery-list-router.js';
@@ -59,6 +66,8 @@ app.engine(
 				})}`,
 			formatDateTime: (value) =>
 				value ? new Date(value).toLocaleString('en-US') : '',
+			orderStatusLabel: (status) => ORDER_STATUS_LABELS[status] ?? status,
+			orderStatusBadge: (status) => ORDER_STATUS_BADGES[status] ?? 'secondary',
 		},
 	}),
 );
@@ -96,6 +105,9 @@ app.use('/auth', authRoutes);
 app.use(roleHomeRoutes);
 app.use('/client', clientHomeRoutes);
 app.use('/client/commerces', clientCommerceRoutes);
+app.use('/client/cart', clientCartRoutes);
+app.use('/client/checkout', clientCheckoutRoutes);
+app.use('/client/orders', clientOrderRoutes);
 app.use('/client/favorites', clientFavoriteRoutes);
 app.use('/client/profile', clientProfileRoutes);
 app.use('/client/addresses', addressRoutes);
